@@ -13,8 +13,8 @@ jobs:
       matrix:
         include:
           - project: "car-sim-18fe7"
-            site: "newsnew"        
-            
+            site: "newsnew"
+
     steps:
       - uses: actions/checkout@v4
 
@@ -25,8 +25,6 @@ jobs:
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
         run: |
-          # 1. Map the generic target in firebase.json to the specific site for this matrix run
+          ls -la firebase.json
           firebase target:apply hosting universal-site ${{ matrix.site }} --project ${{ matrix.project }}
-          
-          # 2. Deploy only that target to the specific project
           firebase deploy --only hosting:universal-site --project ${{ matrix.project }}

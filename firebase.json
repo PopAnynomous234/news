@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "target": "universal-site",
+    "public": ".",
+
+    "ignore": [
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}
