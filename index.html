@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News Feed</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: rgba(18, 18, 22, 0.85);
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #26ff9a;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 2rem;
+    }
+    header h1 {
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+    header span {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #111;
+    }
+    .card-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      flex: 1;
+    }
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .card-excerpt {
+      color: var(--muted);
+      font-size: 0.92rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+      margin-top: 0.5rem;
+    }
+    .views-badge {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 4rem 1rem;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+    dialog {
+      background: #0b0b0e;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 92%;
+      margin: auto;
+      padding: 0;
+    }
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(6px);
+    }
+    .modal-img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      display: block;
+    }
+    .modal-content {
+      padding: 1.5rem;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .close-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .modal-text {
+      white-space: pre-wrap;
+      color: #e5e7eb;
+      font-size: 0.98rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Latest News</h1>
+      <span>Live Feed</span>
+    </header>
+    <main id="feed" class="grid"></main>
+  </div>
+
+  <dialog id="articleModal">
+    <img id="modalImg" class="modal-img" alt="" />
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle"></h2>
+          <small id="modalMeta" style="color: var(--muted);"></small>
+        </div>
+        <button class="close-btn" id="closeModal">Close</button>
+      </div>
+      <div id="modalBody" class="modal-text"></div>
+    </div>
+  </dialog>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getDatabase, ref, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAPQaybPqjpChVAvpM_dV_94KH76saewfE",
+      authDomain: "car-sim-18fe7.firebaseapp.com",
+      databaseURL: "https://car-sim-18fe7-default-rtdb.firebaseio.com",
+      projectId: "car-sim-18fe7",
+      storageBucket: "car-sim-18fe7.firebasestorage.app",
+      messagingSenderId: "426614603486",
+      appId: "1:426614603486:web:41eb9e5bdc8a133626cc4f",
+      measurementId: "G-XTV49V5QT5"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const articlesRef = ref(db, "articles");
+
+    const feedEl = document.getElementById("feed");
+    const modal = document.getElementById("articleModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalMeta = document.getElementById("modalMeta");
+    const modalBody = document.getElementById("modalBody");
+    const closeModal = document.getElementById("closeModal");
+
+    closeModal.addEventListener("click", () => modal.close());
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.close();
+    });
+
+    function incrementViews(id) {
+      const key = `viewed_${id}`;
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+      const viewsRef = ref(db, `articles/${id}/views`);
+      runTransaction(viewsRef, (current) => (current || 0) + 1);
+    }
+
+    function openArticle(id, item) {
+      incrementViews(id);
+      if (item.imageUrl) {
+        modalImg.src = item.imageUrl;
+        modalImg.style.display = "block";
+      } else {
+        modalImg.style.display = "none";
+      }
+      modalTitle.textContent = item.heading || "Untitled";
+      const dateStr = item.createdAt ? new Date(item.createdAt).toLocaleDateString() : "";
+      modalMeta.textContent = `${dateStr} • ${(item.views || 0) + 1} views`;
+      modalBody.textContent = item.body || "";
+      modal.showModal();
+    }
+
+    onValue(articlesRef, (snapshot) => {
+      const data = snapshot.val();
+      feedEl.innerHTML = "";
+      if (!data) {
+        feedEl.innerHTML = `<div class="empty" style="grid-column: 1 / -1;">No news articles published yet.</div>`;
+        return;
+      }
+
+      const now = Date.now();
+      const active = Object.entries(data)
+        .filter(([, item]) => !item.expiresAt || now <= item.expiresAt)
+        .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+
+      if (active.length === 0) {
+        feedEl.innerHTML = `<div class="empty" style="grid-column: 1 / -1;">No active news articles right now.</div>`;
+        return;
+      }
+
+      for (const [id, item] of active) {
+        const card = document.createElement("article");
+        card.className = "card";
+        const imgHtml = item.imageUrl ? `<img src="${item.imageUrl}" alt="" loading="lazy" />` : "";
+        const dateStr = item.createdAt ? new Date(item.createdAt).toLocaleDateString() : "";
+        card.innerHTML = `
+          ${imgHtml}
+          <div class="card-body">
+            <h2 class="card-title"></h2>
+            <p class="card-excerpt"></p>
+            <div class="card-meta">
+              <span>${dateStr}</span>
+              <span class="views-badge">${item.views || 0} views</span>
+            </div>
+          </div>
+        `;
+        card.querySelector(".card-title").textContent = item.heading || "Untitled";
+        card.querySelector(".card-excerpt").textContent = item.body || "";
+        card.addEventListener("click", () => openArticle(id, item));
+        feedEl.appendChild(card);
+      }
+    });
+  </script>
+</body>
+</html>

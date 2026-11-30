@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News Admin Console</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: rgba(18, 18, 22, 0.9);
+      --border: rgba(255, 255, 255, 0.12);
+      --accent: #26ff9a;
+      --danger: #ff4d4d;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    h1, h2 { margin-bottom: 1rem; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    input, textarea {
+      background: #0a0a0d;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font: inherit;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    .row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    button {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.danger {
+      background: rgba(255, 77, 77, 0.15);
+      color: var(--danger);
+      border: 1px solid rgba(255, 77, 77, 0.4);
+    }
+    .item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .item-info h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
+    .item-meta { font-size: 0.82rem; color: var(--muted); }
+    .badge-active { color: var(--accent); }
+    .badge-expired { color: var(--danger); }
+    .hidden { display: none !important; }
+    .error-msg { color: var(--danger); font-size: 0.9rem; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section id="loginView" class="panel" style="max-width: 420px; margin: 4rem auto;">
+      <h2>Admin Sign In</h2>
+      <form id="loginForm">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="loginEmail" required />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="loginPass" required />
+        </div>
+        <button type="submit" style="width: 100%;">Sign In</button>
+        <p id="authError" class="error-msg"></p>
+      </form>
+    </section>
+
+    <section id="adminView" class="hidden">
+      <div class="topbar">
+        <h1>News Admin Console</h1>
+        <button id="logoutBtn" class="secondary">Sign Out</button>
+      </div>
+
+      <div class="panel">
+        <h2 id="formTitle">Create Article</h2>
+        <form id="articleForm">
+          <input type="hidden" id="editId" />
+          <div class="field">
+            <label>Heading</label>
+            <input type="text" id="headingInput" required placeholder="Breaking headline..." />
+          </div>
+          <div class="field">
+            <label>Image File URL</label>
+            <input type="url" id="imageInput" placeholder="https://example.com/image.jpg" />
+          </div>
+          <div class="field">
+            <label>News Text</label>
+            <textarea id="bodyInput" required placeholder="Write the full article text..."></textarea>
+          </div>
+          <div class="field">
+            <label>Expiration Date & Time (Leave blank to never expire)</label>
+            <input type="datetime-local" id="expiresInput" />
+          </div>
+          <div class="row">
+            <button type="submit" id="saveBtn">Publish Article</button>
+            <button type="button" id="cancelEditBtn" class="secondary hidden">Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>Manage Articles</h2>
+        <div id="articlesList"></div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getDatabase, ref, push, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+    const ADMIN_UID = "YOUR_ADMIN_UID";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAPQaybPqjpChVAvpM_dV_94KH76saewfE",
+      authDomain: "car-sim-18fe7.firebaseapp.com",
+      databaseURL: "https://car-sim-18fe7-default-rtdb.firebaseio.com",
+      projectId: "car-sim-18fe7",
+      storageBucket: "car-sim-18fe7.firebasestorage.app",
+      messagingSenderId: "426614603486",
+      appId: "1:426614603486:web:41eb9e5bdc8a133626cc4f",
+      measurementId: "G-XTV49V5QT5"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+    const articlesRef = ref(db, "articles");
+
+    const loginView = document.getElementById("loginView");
+    const adminView = document.getElementById("adminView");
+    const loginForm = document.getElementById("loginForm");
+    const authError = document.getElementById("authError");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    const articleForm = document.getElementById("articleForm");
+    const formTitle = document.getElementById("formTitle");
+    const editIdInput = document.getElementById("editId");
+    const headingInput = document.getElementById("headingInput");
+    const imageInput = document.getElementById("imageInput");
+    const bodyInput = document.getElementById("bodyInput");
+    const expiresInput = document.getElementById("expiresInput");
+    const saveBtn = document.getElementById("saveBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const articlesList = document.getElementById("articlesList");
+
+    let unsubscribeFeed = null;
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      authError.textContent = "";
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("loginEmail").value.trim(),
+          document.getElementById("loginPass").value
+        );
+      } catch (err) {
+        authError.textContent = err.message;
+      }
+    });
+
+    logoutBtn.addEventListener("click", () => signOut(auth));
+
+    function resetForm() {
+      editIdInput.value = "";
+      articleForm.reset();
+      formTitle.textContent = "Create Article";
+      saveBtn.textContent = "Publish Article";
+      cancelEditBtn.classList.add("hidden");
+    }
+
+    cancelEditBtn.addEventListener("click", resetForm);
+
+    function toLocalDatetimeValue(ms) {
+      if (!ms) return "";
+      const d = new Date(ms);
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    articleForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = editIdInput.value;
+      const expiresVal = expiresInput.value ? new Date(expiresInput.value).getTime() : null;
+
+      const payload = {
+        heading: headingInput.value.trim(),
+        imageUrl: imageInput.value.trim(),
+        body: bodyInput.value.trim(),
+        expiresAt: expiresVal
+      };
+
+      if (id) {
+        await update(ref(db, `articles/${id}`), payload);
+      } else {
+        await push(articlesRef, {
+          ...payload,
+          views: 0,
+          createdAt: Date.now()
+        });
+      }
+      resetForm();
+    });
+
+    function startAdminFeed() {
+      if (unsubscribeFeed) unsubscribeFeed();
+      unsubscribeFeed = onValue(articlesRef, (snapshot) => {
+        const data = snapshot.val();
+        articlesList.innerHTML = "";
+        if (!data) {
+          articlesList.innerHTML = `<p style="color: var(--muted);">No articles yet.</p>`;
+          return;
+        }
+
+        const now = Date.now();
+        const entries = Object.entries(data).sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+
+        for (const [id, item] of entries) {
+          const isExpired = item.expiresAt && now > item.expiresAt;
+          const statusText = !item.expiresAt
+            ? `<span class="badge-active">No Expiration</span>`
+            : isExpired
+            ? `<span class="badge-expired">Expired (${new Date(item.expiresAt).toLocaleString()})</span>`
+            : `<span class="badge-active">Expires ${new Date(item.expiresAt).toLocaleString()}</span>`;
+
+          const row = document.createElement("div");
+          row.className = "item";
+          row.innerHTML = `
+            <div class="item-info">
+              <h3></h3>
+              <div class="item-meta">Views: ${item.views || 0} • ${statusText}</div>
+            </div>
+            <div class="row">
+              <button type="button" class="secondary edit-btn">Edit</button>
+              <button type="button" class="danger delete-btn">Delete</button>
+            </div>
+          `;
+          row.querySelector("h3").textContent = item.heading || "Untitled";
+
+          row.querySelector(".edit-btn").addEventListener("click", () => {
+            editIdInput.value = id;
+            headingInput.value = item.heading || "";
+            imageInput.value = item.imageUrl || "";
+            bodyInput.value = item.body || "";
+            expiresInput.value = toLocalDatetimeValue(item.expiresAt);
+            formTitle.textContent = "Edit Article";
+            saveBtn.textContent = "Save Changes";
+            cancelEditBtn.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+
+          row.querySelector(".delete-btn").addEventListener("click", async () => {
+            if (confirm(`Delete "${item.heading}"?`)) {
+              await remove(ref(db, `articles/${id}`));
+              if (editIdInput.value === id) resetForm();
+            }
+          });
+
+          articlesList.appendChild(row);
+        }
+      });
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user && user.uid === ADMIN_UID) {
+        loginView.classList.add("hidden");
+        adminView.classList.remove("hidden");
+        startAdminFeed();
+      } else {
+        if (user) {
+          await signOut(auth);
+          authError.textContent = "Unauthorized UID.";
+        }
+        adminView.classList.add("hidden");
+        loginView.classList.remove("hidden");
+      }
+    });
+  </script>
+</body>
+</html>
