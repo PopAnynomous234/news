@@ -3,165 +3,404 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>News Admin Console</title>
+  <title>Windows PowerShell — News Admin Console</title>
   <style>
     :root {
       --bg: #000000;
-      --surface: rgba(18, 18, 22, 0.9);
-      --border: rgba(255, 255, 255, 0.12);
-      --accent: #26ff9a;
-      --danger: #ff4d4d;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+      --ps-bg: rgba(4, 10, 22, 0.88);
+      --ps-header: rgba(8, 18, 38, 0.95);
+      --blue: #00b4ff;
+      --blue-bright: #38bdf8;
+      --blue-deep: #1d4ed8;
+      --blue-glow: rgba(0, 180, 255, 0.35);
+      --border: rgba(0, 180, 255, 0.28);
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --success: #38bdf8;
+      --warn: #fbbf24;
+      --error: #f87171;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, sans-serif;
-      padding: 2rem 1rem;
+      font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      overflow: hidden;
+      position: relative;
     }
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
+
+    .bg-glow {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 180, 255, 0.16) 0%, transparent 70%);
+      filter: blur(80px);
+      pointer-events: none;
+      animation: pulseBg 8s ease-in-out infinite alternate;
     }
-    .panel {
-      background: var(--surface);
+
+    @keyframes pulseBg {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      100% { transform: scale(1.1); opacity: 1; }
+    }
+
+    .ps-window {
+      width: 100%;
+      max-width: 1020px;
+      height: 88vh;
+      background: var(--ps-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.95), 0 0 35px rgba(0, 180, 255, 0.18);
+      animation: windowBoot 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    h1, h2 { margin-bottom: 1rem; }
-    .topbar {
+
+    @keyframes windowBoot {
+      from { opacity: 0; transform: scale(0.97) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .ps-titlebar {
+      background: linear-gradient(90deg, #061226 0%, #0b2247 50%, #061226 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1.5rem;
+      user-select: none;
     }
+
+    .ps-title-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .ps-icon {
+      background: linear-gradient(135deg, #00b4ff, #2563eb);
+      color: #000;
+      font-weight: 900;
+      font-size: 0.72rem;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      box-shadow: 0 0 10px var(--blue-glow);
+    }
+
+    .ps-status {
+      font-size: 0.78rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(0, 180, 255, 0.12);
+      border: 1px solid rgba(0, 180, 255, 0.35);
+      color: var(--blue-bright);
+    }
+
+    .ps-terminal {
+      flex: 1;
+      padding: 1.25rem;
+      overflow-y: auto;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      cursor: text;
+    }
+
+    .ps-terminal::-webkit-scrollbar { width: 8px; }
+    .ps-terminal::-webkit-scrollbar-thumb {
+      background: rgba(0, 180, 255, 0.3);
+      border-radius: 4px;
+    }
+
+    .line {
+      margin-bottom: 0.35rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .c-blue { color: var(--blue-bright); }
+    .c-success { color: #38bdf8; text-shadow: 0 0 8px rgba(56, 189, 248, 0.35); }
+    .c-warn { color: var(--warn); }
+    .c-error { color: var(--error); }
+    .c-muted { color: var(--muted); }
+
+    .prompt-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+    }
+
+    .prompt-label {
+      color: var(--blue-bright);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    #cmdInput {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font: inherit;
+      caret-color: var(--blue);
+    }
+
+    /* Glassmorphic News UI Popup */
+    dialog {
+      background: rgba(5, 10, 20, 0.92);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      color: var(--text);
+      border: 1px solid rgba(0, 180, 255, 0.45);
+      border-radius: 20px;
+      max-width: 920px;
+      width: 94%;
+      max-height: 90vh;
+      margin: auto;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.98), 0 0 45px rgba(0, 180, 255, 0.25);
+      animation: popupIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popupIn {
+      from { opacity: 0; transform: scale(0.94) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+    }
+
+    .popup-header {
+      background: linear-gradient(90deg, rgba(0, 180, 255, 0.14), rgba(37, 99, 235, 0.14));
+      border-bottom: 1px solid rgba(0, 180, 255, 0.25);
+      padding: 1.15rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .popup-header h2 {
+      font-size: 1.25rem;
+      background: linear-gradient(135deg, #ffffff, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .popup-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      max-height: calc(90vh - 70px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 760px) {
+      .popup-body { grid-template-columns: 1fr; }
+    }
+
+    .glass-box {
+      background: rgba(10, 18, 34, 0.7);
+      border: 1px solid rgba(0, 180, 255, 0.2);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+
+    .glass-box h3 {
+      font-size: 1rem;
+      color: var(--blue-bright);
+      margin-bottom: 1rem;
+    }
+
     .field {
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
-      margin-bottom: 1rem;
+      gap: 0.35rem;
+      margin-bottom: 0.9rem;
     }
-    label {
-      font-size: 0.85rem;
-      color: var(--muted);
+
+    .field label {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      font-weight: 600;
     }
-    input, textarea {
-      background: #0a0a0d;
-      border: 1px solid var(--border);
-      color: var(--text);
+
+    .field input, .field textarea {
+      background: rgba(2, 6, 14, 0.9);
+      border: 1px solid rgba(0, 180, 255, 0.22);
+      color: #f8fafc;
       padding: 0.65rem 0.85rem;
-      border-radius: 8px;
-      font: inherit;
-    }
-    input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-    textarea { min-height: 120px; resize: vertical; }
-    .row {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-    button {
-      background: var(--accent);
-      color: #000;
-      border: none;
-      padding: 0.65rem 1.15rem;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    button.secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    button.danger {
-      background: rgba(255, 77, 77, 0.15);
-      color: var(--danger);
-      border: 1px solid rgba(255, 77, 77, 0.4);
-    }
-    .item {
-      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1rem;
-      margin-bottom: 0.85rem;
+      font: inherit;
+      font-size: 0.9rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field input:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 14px rgba(0, 180, 255, 0.25);
+    }
+
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .btn-row {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
-    .item-info h3 { font-size: 1.05rem; margin-bottom: 0.25rem; }
-    .item-meta { font-size: 0.82rem; color: var(--muted); }
-    .badge-active { color: var(--accent); }
-    .badge-expired { color: var(--danger); }
+
+    .btn {
+      background: linear-gradient(135deg, #00b4ff, #2563eb);
+      color: #ffffff;
+      border: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(0, 180, 255, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(0, 180, 255, 0.12);
+      border: 1px solid rgba(0, 180, 255, 0.35);
+      color: #38bdf8;
+    }
+
+    .btn-danger {
+      background: rgba(248, 113, 113, 0.15);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      color: #f87171;
+    }
+
+    .btn-danger:hover {
+      box-shadow: 0 6px 18px rgba(248, 113, 113, 0.3);
+    }
+
+    .article-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-height: 430px;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+    }
+
+    .article-item {
+      background: rgba(4, 9, 18, 0.85);
+      border: 1px solid rgba(0, 180, 255, 0.18);
+      border-radius: 12px;
+      padding: 0.9rem;
+      transition: border-color 0.2s;
+    }
+
+    .article-item:hover {
+      border-color: rgba(0, 180, 255, 0.5);
+    }
+
+    .article-item h4 {
+      font-size: 0.95rem;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+
+    .article-meta {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-bottom: 0.65rem;
+    }
+
     .hidden { display: none !important; }
-    .error-msg { color: var(--danger); font-size: 0.9rem; margin-top: 0.5rem; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <section id="loginView" class="panel" style="max-width: 420px; margin: 4rem auto;">
-      <h2>Admin Sign In</h2>
-      <form id="loginForm">
-        <div class="field">
-          <label>Email</label>
-          <input type="email" id="loginEmail" required />
-        </div>
-        <div class="field">
-          <label>Password</label>
-          <input type="password" id="loginPass" required />
-        </div>
-        <button type="submit" style="width: 100%;">Sign In</button>
-        <p id="authError" class="error-msg"></p>
-      </form>
-    </section>
+  <div class="bg-glow"></div>
 
-    <section id="adminView" class="hidden">
-      <div class="topbar">
-        <h1>News Admin Console</h1>
-        <button id="logoutBtn" class="secondary">Sign Out</button>
+  <div class="ps-window">
+    <div class="ps-titlebar">
+      <div class="ps-title-left">
+        <span class="ps-icon">PS>_</span>
+        <span>Administrator: Windows PowerShell — News RTDB Console</span>
       </div>
+      <span id="authBadge" class="ps-status">LOCKED</span>
+    </div>
 
-      <div class="panel">
-        <h2 id="formTitle">Create Article</h2>
+    <div id="terminal" class="ps-terminal">
+      <div id="output"></div>
+      <div class="prompt-row">
+        <span id="promptLabel" class="prompt-label">PS C:\News\Guest></span>
+        <input type="text" id="cmdInput" autocomplete="off" spellcheck="false" autofocus />
+      </div>
+    </div>
+  </div>
+
+  <dialog id="newsPopup">
+    <div class="popup-header">
+      <h2>News Article Manager</h2>
+      <button type="button" id="closePopupBtn" class="btn btn-secondary">Close Window</button>
+    </div>
+    <div class="popup-body">
+      <div class="glass-box">
+        <h3 id="formModeTitle">Publish New Article</h3>
         <form id="articleForm">
           <input type="hidden" id="editId" />
           <div class="field">
             <label>Heading</label>
-            <input type="text" id="headingInput" required placeholder="Breaking headline..." />
+            <input type="text" id="headingInput" required placeholder="Enter news headline..." />
           </div>
           <div class="field">
-            <label>Image File URL</label>
-            <input type="url" id="imageInput" placeholder="https://example.com/image.jpg" />
+            <label>Image File Link</label>
+            <input type="url" id="imageInput" placeholder="https://example.com/banner.jpg" />
           </div>
           <div class="field">
             <label>News Text</label>
-            <textarea id="bodyInput" required placeholder="Write the full article text..."></textarea>
+            <textarea id="bodyInput" required placeholder="Write full news content..."></textarea>
           </div>
           <div class="field">
-            <label>Expiration Date & Time (Leave blank to never expire)</label>
+            <label>Expiration Date & Time (Optional)</label>
             <input type="datetime-local" id="expiresInput" />
           </div>
-          <div class="row">
-            <button type="submit" id="saveBtn">Publish Article</button>
-            <button type="button" id="cancelEditBtn" class="secondary hidden">Cancel Edit</button>
+          <div class="btn-row">
+            <button type="submit" id="saveBtn" class="btn">Publish Article</button>
+            <button type="button" id="cancelEditBtn" class="btn btn-secondary hidden">Cancel Edit</button>
           </div>
         </form>
       </div>
 
-      <div class="panel">
-        <h2>Manage Articles</h2>
-        <div id="articlesList"></div>
+      <div class="glass-box">
+        <h3>Published Articles</h3>
+        <div id="popupArticlesList" class="article-list"></div>
       </div>
-    </section>
-  </div>
+    </div>
+  </dialog>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -186,14 +425,16 @@
     const db = getDatabase(app);
     const articlesRef = ref(db, "articles");
 
-    const loginView = document.getElementById("loginView");
-    const adminView = document.getElementById("adminView");
-    const loginForm = document.getElementById("loginForm");
-    const authError = document.getElementById("authError");
-    const logoutBtn = document.getElementById("logoutBtn");
+    const terminal = document.getElementById("terminal");
+    const output = document.getElementById("output");
+    const cmdInput = document.getElementById("cmdInput");
+    const promptLabel = document.getElementById("promptLabel");
+    const authBadge = document.getElementById("authBadge");
 
+    const newsPopup = document.getElementById("newsPopup");
+    const closePopupBtn = document.getElementById("closePopupBtn");
     const articleForm = document.getElementById("articleForm");
-    const formTitle = document.getElementById("formTitle");
+    const formModeTitle = document.getElementById("formModeTitle");
     const editIdInput = document.getElementById("editId");
     const headingInput = document.getElementById("headingInput");
     const imageInput = document.getElementById("imageInput");
@@ -201,35 +442,39 @@
     const expiresInput = document.getElementById("expiresInput");
     const saveBtn = document.getElementById("saveBtn");
     const cancelEditBtn = document.getElementById("cancelEditBtn");
-    const articlesList = document.getElementById("articlesList");
+    const popupArticlesList = document.getElementById("popupArticlesList");
 
-    let unsubscribeFeed = null;
+    let isAdmin = false;
+    let cachedArticles = {};
+    let commandHistory = [];
+    let historyIndex = -1;
 
-    loginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      authError.textContent = "";
-      try {
-        await signInWithEmailAndPassword(
-          auth,
-          document.getElementById("loginEmail").value.trim(),
-          document.getElementById("loginPass").value
-        );
-      } catch (err) {
-        authError.textContent = err.message;
-      }
-    });
-
-    logoutBtn.addEventListener("click", () => signOut(auth));
-
-    function resetForm() {
-      editIdInput.value = "";
-      articleForm.reset();
-      formTitle.textContent = "Create Article";
-      saveBtn.textContent = "Publish Article";
-      cancelEditBtn.classList.add("hidden");
+    function printLine(text, className = "") {
+      const div = document.createElement("div");
+      div.className = `line ${className}`.trim();
+      div.textContent = text;
+      output.appendChild(div);
+      terminal.scrollTop = terminal.scrollHeight;
     }
 
-    cancelEditBtn.addEventListener("click", resetForm);
+    function printBanner() {
+      printLine("Windows PowerShell", "c-blue");
+      printLine("Copyright (C) News RTDB Administration. All rights reserved.", "c-muted");
+      printLine("");
+      printLine('Authenticate with: login "username" "password"', "c-warn");
+      printLine('Type "help" to view available console commands.', "c-muted");
+      printLine("");
+    }
+
+    function parseArgs(raw) {
+      const tokens = [];
+      const regex = /"([^"]*)"|'([^']*)'|(\S+)/g;
+      let match;
+      while ((match = regex.exec(raw)) !== null) {
+        tokens.push(match[1] ?? match[2] ?? match[3]);
+      }
+      return tokens;
+    }
 
     function toLocalDatetimeValue(ms) {
       if (!ms) return "";
@@ -238,11 +483,79 @@
       return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
 
+    function resetPopupForm() {
+      editIdInput.value = "";
+      articleForm.reset();
+      formModeTitle.textContent = "Publish New Article";
+      saveBtn.textContent = "Publish Article";
+      cancelEditBtn.classList.add("hidden");
+    }
+
+    function renderPopupArticles() {
+      popupArticlesList.innerHTML = "";
+      const entries = Object.entries(cachedArticles).sort(
+        (a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0)
+      );
+
+      if (entries.length === 0) {
+        popupArticlesList.innerHTML = `<p style="color:#64748b;font-size:0.85rem;">No articles found in database.</p>`;
+        return;
+      }
+
+      const now = Date.now();
+      for (const [id, item] of entries) {
+        const expired = item.expiresAt && now > item.expiresAt;
+        const expLabel = !item.expiresAt
+          ? "No expiration"
+          : expired
+          ? `Expired (${new Date(item.expiresAt).toLocaleString()})`
+          : `Expires ${new Date(item.expiresAt).toLocaleString()}`;
+
+        const card = document.createElement("div");
+        card.className = "article-item";
+        card.innerHTML = `
+          <h4></h4>
+          <div class="article-meta">Views: ${item.views || 0} • ${expLabel}</div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary edit-btn">Edit</button>
+            <button type="button" class="btn btn-danger del-btn">Delete</button>
+          </div>
+        `;
+        card.querySelector("h4").textContent = item.heading || "Untitled";
+
+        card.querySelector(".edit-btn").addEventListener("click", () => {
+          editIdInput.value = id;
+          headingInput.value = item.heading || "";
+          imageInput.value = item.imageUrl || "";
+          bodyInput.value = item.body || "";
+          expiresInput.value = toLocalDatetimeValue(item.expiresAt);
+          formModeTitle.textContent = "Edit Existing Article";
+          saveBtn.textContent = "Save Changes";
+          cancelEditBtn.classList.remove("hidden");
+          printLine(`[UI] Loaded article "${item.heading}" (${id}) into editor.`, "c-blue");
+        });
+
+        card.querySelector(".del-btn").addEventListener("click", async () => {
+          await remove(ref(db, `articles/${id}`));
+          if (editIdInput.value === id) resetPopupForm();
+          printLine(`[RTDB] Deleted article "${item.heading}" (${id}).`, "c-warn");
+        });
+
+        popupArticlesList.appendChild(card);
+      }
+    }
+
+    onValue(articlesRef, (snapshot) => {
+      cachedArticles = snapshot.val() || {};
+      renderPopupArticles();
+    });
+
     articleForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!isAdmin) return;
+
       const id = editIdInput.value;
       const expiresVal = expiresInput.value ? new Date(expiresInput.value).getTime() : null;
-
       const payload = {
         heading: headingInput.value.trim(),
         imageUrl: imageInput.value.trim(),
@@ -250,91 +563,177 @@
         expiresAt: expiresVal
       };
 
-      if (id) {
-        await update(ref(db, `articles/${id}`), payload);
-      } else {
-        await push(articlesRef, {
-          ...payload,
-          views: 0,
-          createdAt: Date.now()
-        });
+      try {
+        if (id) {
+          await update(ref(db, `articles/${id}`), payload);
+          printLine(`[RTDB] Article updated successfully: "${payload.heading}" (${id})`, "c-success");
+        } else {
+          const created = await push(articlesRef, {
+            ...payload,
+            views: 0,
+            createdAt: Date.now()
+          });
+          printLine(`[RTDB] New article published: "${payload.heading}" (${created.key})`, "c-success");
+        }
+        resetPopupForm();
+      } catch (err) {
+        printLine(`[ERROR] Write failed: ${err.message}`, "c-error");
       }
-      resetForm();
     });
 
-    function startAdminFeed() {
-      if (unsubscribeFeed) unsubscribeFeed();
-      unsubscribeFeed = onValue(articlesRef, (snapshot) => {
-        const data = snapshot.val();
-        articlesList.innerHTML = "";
-        if (!data) {
-          articlesList.innerHTML = `<p style="color: var(--muted);">No articles yet.</p>`;
+    cancelEditBtn.addEventListener("click", resetPopupForm);
+    closePopupBtn.addEventListener("click", () => {
+      newsPopup.close();
+      cmdInput.focus();
+      printLine("[UI] Closed News Article Manager window.", "c-muted");
+    });
+
+    async function handleCommand(rawInput) {
+      const trimmed = rawInput.trim();
+      printLine(`${promptLabel.textContent} ${rawInput}`);
+      if (!trimmed) return;
+
+      commandHistory.unshift(trimmed);
+      historyIndex = -1;
+
+      const tokens = parseArgs(trimmed);
+      const cmd = tokens[0].toLowerCase();
+
+      if (cmd === "help") {
+        printLine("Available Commands:", "c-blue");
+        printLine('  login "username" "password"   Authenticate admin session');
+        printLine("  newsarticle                   Open News Article UI popup (create/edit/delete/expiry)");
+        printLine("  list                          List all stored news articles & view counts");
+        printLine('  delete "<articleId>"          Delete an article by ID');
+        printLine("  logout                        End current admin session");
+        printLine("  cls | clear                   Clear terminal screen");
+        return;
+      }
+
+      if (cmd === "cls" || cmd === "clear") {
+        output.innerHTML = "";
+        return;
+      }
+
+      if (cmd === "login") {
+        const email = tokens[1];
+        const password = tokens[2];
+        if (!email || !password) {
+          printLine('Usage: login "username" "password"', "c-error");
           return;
         }
-
-        const now = Date.now();
-        const entries = Object.entries(data).sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
-
-        for (const [id, item] of entries) {
-          const isExpired = item.expiresAt && now > item.expiresAt;
-          const statusText = !item.expiresAt
-            ? `<span class="badge-active">No Expiration</span>`
-            : isExpired
-            ? `<span class="badge-expired">Expired (${new Date(item.expiresAt).toLocaleString()})</span>`
-            : `<span class="badge-active">Expires ${new Date(item.expiresAt).toLocaleString()}</span>`;
-
-          const row = document.createElement("div");
-          row.className = "item";
-          row.innerHTML = `
-            <div class="item-info">
-              <h3></h3>
-              <div class="item-meta">Views: ${item.views || 0} • ${statusText}</div>
-            </div>
-            <div class="row">
-              <button type="button" class="secondary edit-btn">Edit</button>
-              <button type="button" class="danger delete-btn">Delete</button>
-            </div>
-          `;
-          row.querySelector("h3").textContent = item.heading || "Untitled";
-
-          row.querySelector(".edit-btn").addEventListener("click", () => {
-            editIdInput.value = id;
-            headingInput.value = item.heading || "";
-            imageInput.value = item.imageUrl || "";
-            bodyInput.value = item.body || "";
-            expiresInput.value = toLocalDatetimeValue(item.expiresAt);
-            formTitle.textContent = "Edit Article";
-            saveBtn.textContent = "Save Changes";
-            cancelEditBtn.classList.remove("hidden");
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          });
-
-          row.querySelector(".delete-btn").addEventListener("click", async () => {
-            if (confirm(`Delete "${item.heading}"?`)) {
-              await remove(ref(db, `articles/${id}`));
-              if (editIdInput.value === id) resetForm();
-            }
-          });
-
-          articlesList.appendChild(row);
+        printLine(`Authenticating ${email}...`, "c-muted");
+        try {
+          const cred = await signInWithEmailAndPassword(auth, email, password);
+          if (cred.user.uid !== ADMIN_UID) {
+            await signOut(auth);
+            printLine("Access Denied: UID does not match authorized administrator.", "c-error");
+            return;
+          }
+          printLine("Login successful. Welcome back, Administrator.", "c-success");
+          printLine('Type "newsarticle" to launch the News Manager UI.', "c-blue");
+        } catch (err) {
+          printLine(`Login failed: ${err.message}`, "c-error");
         }
-      });
+        return;
+      }
+
+      if (cmd === "logout") {
+        if (!isAdmin) {
+          printLine("No active session to sign out from.", "c-warn");
+          return;
+        }
+        await signOut(auth);
+        printLine("Session terminated. Signed out successfully.", "c-warn");
+        return;
+      }
+
+      if (!isAdmin) {
+        printLine(`Access Denied: You must log in first using: login "username" "password"`, "c-error");
+        return;
+      }
+
+      if (cmd === "newsarticle") {
+        printLine("Launching News Article Manager popup...", "c-success");
+        renderPopupArticles();
+        newsPopup.showModal();
+        return;
+      }
+
+      if (cmd === "list") {
+        const entries = Object.entries(cachedArticles);
+        if (entries.length === 0) {
+          printLine("No articles currently stored in Realtime Database.", "c-warn");
+          return;
+        }
+        printLine(`Found ${entries.length} article(s):`, "c-blue");
+        for (const [id, item] of entries) {
+          const exp = item.expiresAt ? new Date(item.expiresAt).toLocaleString() : "Never";
+          printLine(`  ID: ${id} | Views: ${item.views || 0} | Expires: ${exp} | "${item.heading}"`);
+        }
+        return;
+      }
+
+      if (cmd === "delete") {
+        const targetId = tokens[1];
+        if (!targetId) {
+          printLine('Usage: delete "<articleId>"', "c-error");
+          return;
+        }
+        if (!cachedArticles[targetId]) {
+          printLine(`Article ID "${targetId}" not found.`, "c-error");
+          return;
+        }
+        await remove(ref(db, `articles/${targetId}`));
+        printLine(`Deleted article "${targetId}" successfully.`, "c-success");
+        return;
+      }
+
+      printLine(`'${tokens[0]}' is not recognized as an internal command. Type "help" for commands.`, "c-error");
     }
+
+    cmdInput.addEventListener("keydown", async (e) => {
+      if (e.key === "Enter") {
+        const val = cmdInput.value;
+        cmdInput.value = "";
+        await handleCommand(val);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (historyIndex + 1 < commandHistory.length) {
+          historyIndex++;
+          cmdInput.value = commandHistory[historyIndex];
+        }
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (historyIndex > 0) {
+          historyIndex--;
+          cmdInput.value = commandHistory[historyIndex];
+        } else {
+          historyIndex = -1;
+          cmdInput.value = "";
+        }
+      }
+    });
+
+    terminal.addEventListener("click", () => {
+      if (!newsPopup.open) cmdInput.focus();
+    });
 
     onAuthStateChanged(auth, async (user) => {
       if (user && user.uid === ADMIN_UID) {
-        loginView.classList.add("hidden");
-        adminView.classList.remove("hidden");
-        startAdminFeed();
+        isAdmin = true;
+        promptLabel.textContent = "PS C:\\News\\Admin>";
+        authBadge.textContent = "ADMIN VERIFIED";
       } else {
-        if (user) {
-          await signOut(auth);
-          authError.textContent = "Unauthorized UID.";
-        }
-        adminView.classList.add("hidden");
-        loginView.classList.remove("hidden");
+        if (user) await signOut(auth);
+        isAdmin = false;
+        promptLabel.textContent = "PS C:\\News\\Guest>";
+        authBadge.textContent = "LOCKED";
+        if (newsPopup.open) newsPopup.close();
       }
     });
+
+    printBanner();
   </script>
 </body>
 </html>
