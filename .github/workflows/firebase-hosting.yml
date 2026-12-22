@@ -12,8 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - project: "car-sim-18fe7"
-            site: "newsnew"
+          - project: "codelistener-99672247-61ed5"
+            site: "minecr-directory"
 
     steps:
       - uses: actions/checkout@v4

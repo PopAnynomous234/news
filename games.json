@@ -1,0 +1,602 @@
+[
+  {
+    "name": "Minecraft 26.3 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/26.3-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDUqB3l_I_GFh1D_2whrMtYXX0jW5G5ZDZwysOnh-mxA"
+  },
+  {
+    "name": "Minecraft 26.2 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/26.2-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3ZNOinanuQlDIX9N1ZMmZsAjvv-9grp1En5n87oTdlw"
+  },
+  {
+    "name": "Minecraft 26.1.2 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/26.1.2-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXpNPhlET1_iM0RJLVTK5FVlvr9iPMICk-igc1fr6EnA"
+  },
+  {
+    "name": "Minecraft 1.21.11",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.21.11/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQY84RSnk26N_aqrZud-kjBfwsfLKUMPnGmjSfEYjGRQg&s=10"
+  },
+  {
+    "name": "Minecraft 1.21.11 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.21.11-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQY84RSnk26N_aqrZud-kjBfwsfLKUMPnGmjSfEYjGRQg&s=10"
+  },
+  {
+    "name": "Minecraft 1.20.6 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.20.6-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpcUkaE0MKHRf-_XWQtX4S4VKd7NTaHSTZ8PnFrDzcFQ"
+  },
+  {
+    "name": "Minecraft 1.19.4",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.19.4/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnP6ins9QuAhy8LsjownFrCkPJDUq1bxmzoQwEn5pBew"
+  },
+  {
+    "name": "Minecraft 1.19.4 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.19.4-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnP6ins9QuAhy8LsjownFrCkPJDUq1bxmzoQwEn5pBew"
+  },
+  {
+    "name": "Minecraft 1.17.1 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.17.1-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSkgtiiDft7Fy-VZvXUqm6xJnWXBWVx159DMwsiDuF2w"
+  },
+  {
+    "name": "Minecraft 1.16.5 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.16.5-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyvx6jAU-9eyVBlUIR2iGrf-p73xKCS8J8Y4pLr31o5Q"
+  },
+  {
+    "name": "Minecraft 1.15.2",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.15.2/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkkKvl6VbyobvndM0H9nmzebGMGBy3RpdD8AVv6EaD-w"
+  },
+  {
+    "name": "Minecraft 1.15.2 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.15.2-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkkKvl6VbyobvndM0H9nmzebGMGBy3RpdD8AVv6EaD-w"
+  },
+  {
+    "name": "Minecraft 1.14.4",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.14.4/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtMeKvAa0PSK1_URIjCTMMzljvF4ycFnriGieNsRvR_Q"
+  },
+  {
+    "name": "Minecraft 1.14.4 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.14.4-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtMeKvAa0PSK1_URIjCTMMzljvF4ycFnriGieNsRvR_Q"
+  },
+  {
+    "name": "Minecraft 1.13.2",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.13.2/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB51-S3XWEQrNUA21afHmuwUTJ7daiR3eTMS5IUcteHw"
+  },
+  {
+    "name": "Minecraft 1.13.2 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.13.2-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB51-S3XWEQrNUA21afHmuwUTJ7daiR3eTMS5IUcteHw"
+  },
+  {
+    "name": "Minecraft 1.12.2",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.12.2/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVSEUuGW7iu4LgNXygqGfuyK1_MRDz1ZgWTlAauPo99Q"
+  },
+  {
+    "name": "Minecraft 1.12.2 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.12.2-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVSEUuGW7iu4LgNXygqGfuyK1_MRDz1ZgWTlAauPo99Q"
+  },
+  {
+    "name": "Minecraft 1.9.4",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.9.4/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTV2iPqOtn_mO8Uuywr-J32cca7i-gFhCp1v1BTk8ehZQ"
+  },
+  {
+    "name": "Minecraft 1.9.4 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.9.4-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTV2iPqOtn_mO8Uuywr-J32cca7i-gFhCp1v1BTk8ehZQ"
+  },
+  {
+    "name": "Minecraft 1.8.8",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.8.8/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHxylh5As_lgRHZKxK2YBKaBc6zPJ237w4cqwqzyby_Q"
+  },
+  {
+    "name": "Minecraft 1.8.8 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.8.8-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHxylh5As_lgRHZKxK2YBKaBc6zPJ237w4cqwqzyby_Q"
+  },
+  {
+    "name": "Minecraft 1.7.10",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.7.10/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLigBrnALUbto3JWGiOi8yJRsHUv2LUSXU_v2K2OyrNA"
+  },
+  {
+    "name": "Minecraft 1.7.10 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.7.10-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLigBrnALUbto3JWGiOi8yJRsHUv2LUSXU_v2K2OyrNA"
+  },
+  {
+    "name": "Minecraft 1.6.4",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.6.4/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOjH2Cfqv0qQmcjKUcJCkhSJoViRskt2rcUxS2TR6eOA"
+  },
+  {
+    "name": "Minecraft 1.5.2",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.5.2/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMfqjM2LeKq_fzLvrIDAcT2Jv8YyW_xsXQ_kjPHOROgA"
+  },
+  {
+    "name": "Minecraft 1.5.2 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.5.2-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMfqjM2LeKq_fzLvrIDAcT2Jv8YyW_xsXQ_kjPHOROgA"
+  },
+  {
+    "name": "Minecraft 1.4.7",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.4.7/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxyHSHGNALakan8nTwtTckKx9ZV3kWsQoweiGaLhqppg"
+  },
+  {
+    "name": "Minecraft 1.4.7 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.4.7-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxyHSHGNALakan8nTwtTckKx9ZV3kWsQoweiGaLhqppg"
+  },
+  {
+    "name": "Minecraft 1.3.2 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.3.2-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXzqCVFJ1w76e7zQ8LQrvmt1lU4-2fGZbjbVpzxW1b1Q"
+  },
+  {
+    "name": "Minecraft 1.2.5",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.2.5/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKsQOXbV3YqlWElP7kYYkCr-5iGsHTJIrFF9ihMaBZfA"
+  },
+  {
+    "name": "Minecraft 1.2.5 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.2.5-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKsQOXbV3YqlWElP7kYYkCr-5iGsHTJIrFF9ihMaBZfA"
+  },
+  {
+    "name": "Minecraft 1.2.3",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.2.3/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRV4RIxDq1ruV4iE7zLMigditJCspir8QlEE3lUtOVCpQ"
+  },
+  {
+    "name": "Minecraft 1.2.3 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.2.3-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRV4RIxDq1ruV4iE7zLMigditJCspir8QlEE3lUtOVCpQ"
+  },
+  {
+    "name": "Minecraft 1.1",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.1/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkqMA2Y3y4LSxK71aV04nwVk7BiBiYPPK73U-vD6O2Xg"
+  },
+  {
+    "name": "Minecraft 1.0",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.0/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS97-PWtJT4NUCD20G9VxT-7mZjgfXHVGjtcX0YzaZ0oA"
+  },
+  {
+    "name": "Minecraft 1.0 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/1.0-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS97-PWtJT4NUCD20G9VxT-7mZjgfXHVGjtcX0YzaZ0oA"
+  },
+  {
+    "name": "Minecraft Beta 1.9",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/beta-1.9/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRB4g2D_9hOMqxTdob23tykYCuwnLCYYVOClMWrWXRV6Q"
+  },
+  {
+    "name": "Minecraft Beta 1.9 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/beta-1.9-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRB4g2D_9hOMqxTdob23tykYCuwnLCYYVOClMWrWXRV6Q"
+  },
+  {
+    "name": "Minecraft Beta 1.8.1",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/beta-1.8.1/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSC4oiG0cAZzF0qU1LWJrUz0nPoPLm4ii3-_OABRwEdBA"
+  },
+  {
+    "name": "Minecraft Beta 1.8.1 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/beta-1.8.1-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSC4oiG0cAZzF0qU1LWJrUz0nPoPLm4ii3-_OABRwEdBA"
+  },
+  {
+    "name": "Minecraft Beta 1.7.3",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/beta-1.7.3/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsYJQziajXeExWsH884JlLTVWR2TcL7rh8NqM67mNbIg"
+  },
+  {
+    "name": "Minecraft Beta 1.6.4",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/beta-1.6.4/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgSFz8rcDEkfh5P2KyROHztVcgBCsKSt001laR5Hw2Vg"
+  },
+  {
+    "name": "Minecraft Beta 1.5",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/beta-1.5/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR52m0Tb7kymBV7oUnzKN7kKOH6hTa1JYjJIiZ74XgkLQ"
+  },
+  {
+    "name": "Minecraft Beta 1.4",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/beta-1.4/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9YpNInS8xMEqexvYZXE9vv8ymTSP-IdeRn1b3xygK1A"
+  },
+  {
+    "name": "Minecraft Beta 1.3",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/beta-1.3/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtEvodg0x2jY27ZFXzhVlL4YqVQyzIMpFJgnYGY2zHKA"
+  },
+  {
+    "name": "Minecraft Beta 1.3 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/beta-1.3-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtEvodg0x2jY27ZFXzhVlL4YqVQyzIMpFJgnYGY2zHKA"
+  },
+  {
+    "name": "Minecraft Beta 1.2",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/beta-1.2/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4y34QvqwtVNpQSpea8d3E0M3IdYxOVlCU0WKO8hbMIw"
+  },
+  {
+    "name": "Minecraft Beta 1.1",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/beta-1.1/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQd1J-lUVdglq40OX9vp59NVbPO8PiEikIMaxc_kPVgdQ"
+  },
+  {
+    "name": "Minecraft Beta 1.0",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/beta-1.0/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbmz4wpPTx4xAipaCVLW_Z6Lv6kDl5OmiViQT7Pl2Snw"
+  },
+  {
+    "name": "Minecraft Beta 1.0.2",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/beta-1.0.2/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1wC03tg8zw6y8nS0HEewnAamD3KvnAmBk-2Gk4PIIRA"
+  },
+  {
+    "name": "Minecraft Alpha 1.2.6",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/alpha-1.2.6/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaqbwHLtFmw5nPHQcxHI5QRGK9STmePhrY4rYKv3R48w"
+  },
+  {
+    "name": "Minecraft Alpha 1.2.6 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/alpha-1.2.6-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaqbwHLtFmw5nPHQcxHI5QRGK9STmePhrY4rYKv3R48w"
+  },
+  {
+    "name": "Minecraft Alpha 1.1.2_01",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/alpha-1.1.2_01/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZQZ3g3vaaHO-ANF_4u96of3fBGLuI4CQ7U3h96qg8Fg"
+  },
+  {
+    "name": "Minecraft Alpha 1.0.16_02 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/alpha-1.0.16_02-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJkm0TbLU6Ya8AfRe6X9j-ttDyzznuxRm6GICwGlIerg"
+  },
+  {
+    "name": "Minecraft Alpha 1.0.6_03",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/alpha-1.0.6_03/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIredkyIHMAUls8mhNmYuf7RPLjArP1Uz1-CmjvxwaTA"
+  },
+  {
+    "name": "Minecraft Alpha 1.0.4",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/alpha-1.0.4/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQre1b6T8411uzu9_xQK92gvha73wJlGHzNdHfvfkTKHA"
+  },
+  {
+    "name": "Minecraft Alpha 1.0.1_01",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/alpha-1.0.1_01/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7kXsGrvsXqZ2FZI3LmyAUdRvnaG7SmOgX9XneEbkrSg"
+  },
+  {
+    "name": "Minecraft Classic 0.3.0 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/classic-0.3.0-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJFdnEwwpruLj2r5ZnJMXNDhOOx9y1vzjqzMMvZfnoLg"
+  },
+  {
+    "name": "Minecraft Classic 0.0.25a-05 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/classic-0.0.25a-05-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmOy6H7aynC-ysXsO2OvYyGJrEwv2qPHBy83bHQFuazg"
+  },
+  {
+    "name": "Minecraft Classic 0.0.24a-03 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/classic-0.0.24a-03-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMPzNxzXe5tB_LLEEBSmVnWqZvuGXr4wAaGWKiQO1mTg"
+  },
+  {
+    "name": "Minecraft Classic 0.0.23a-01 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/classic-0.0.23a-01-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUJ6oNYmSvHEozHX8L0SpX8U7rXAE7NHWbAqF_aYft5w"
+  },
+  {
+    "name": "Minecraft Classic 0.0.22a-05 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/classic-0.0.22a-05-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMeTVsYtmBA61vingEOEUi8V1739vj32BWMD-7nDJLFw"
+  },
+  {
+    "name": "Minecraft Classic 0.0.21a (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/classic-0.0.21a-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyy9Vrincm_v5HZr4MAv8s1ek9hhvnsnsofuRbwNa16g"
+  },
+  {
+    "name": "Minecraft Classic 0.0.20a-02 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/classic-0.0.20a-02-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLTw3gkh8fDB5zeLpi-Cei_0Ot9RngtB2ipr-ERXYPjg"
+  },
+  {
+    "name": "Minecraft Classic 0.0.19a-06 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/classic-0.0.19a-06-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0JpUUqnfvKIEOs47l6ADjseavhN9yVWn7vpW1RlXICw"
+  },
+  {
+    "name": "Minecraft Classic 0.0.18a-02 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/classic-0.0.18a-02-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2O3rOvOoC327094vo_q_Fgx0Uv6y0qEQdCCXnuZdvjA"
+  },
+  {
+    "name": "Minecraft Classic 0.0.17a (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/classic-0.0.17a-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-cStKp_bFb6Hn_d9tetNbybPYY5RK5uvUqXtBLifTcQ"
+  },
+  {
+    "name": "Minecraft Classic 0.0.16a-02 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/classic-0.0.16a-02-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSw3sstyMkfV3yLdCmNGwQWv01pFAhQnZqUyqYX5PiytQ"
+  },
+  {
+    "name": "Minecraft Classic 0.0.15a (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/classic-0.0.15a-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxW1IAtK3pJds1Ir_Y016nZQIxTbXtvAXMMAh6W5Le6w"
+  },
+  {
+    "name": "Minecraft Classic 0.0.14a-08 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/classic-0.0.14a-08-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcTr_BVhhILvUlqtOU0UVpMl_DJikNt0l-qV9hgjqIew"
+  },
+  {
+    "name": "Minecraft Classic 0.0.13a-03 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/classic-0.0.13a-03-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREikutQhA-4xkZgfgWl4km2baIT-cpOdWJIdiMPd-aZQ"
+  },
+  {
+    "name": "Minecraft Classic 0.0.12a-03 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/classic-0.0.12a-03-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXvUmWjtJ0yTX-vi9I2mnPuQLBMSktrKpawztDv17mLQ"
+  },
+  {
+    "name": "Minecraft Classic 0.0.11a (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/classic-0.0.11a-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4YIZ-Pfz052KZt0L8PVrdmVvDDU2EjVsZl1E31R-Puw"
+  },
+  {
+    "name": "Minecraft Indev 20100223 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/indev-20100223-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3aPbXpHkNgtfkdHzqAjSnSxFFz3DvcSKJHkqpvpOA1lfghJ1A1csBGp-j"
+  },
+  {
+    "name": "Minecraft Indev 20100219 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/indev-20100219-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3tGmcUjCz2e9Pe7ELzbAKUpcgis5nRyOHEoGAQH5rdbxmp4KU2BTQUoae"
+  },
+  {
+    "name": "Minecraft Indev 20100214",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/indev-20100214/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvvM1wBjNZHHw0AZSghAq6SwjY18PyyJyrWpbdtR80e7enZN3eZCEuhNlo"
+  },
+  {
+    "name": "Minecraft Indev 20100214 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/indev-20100214-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvvM1wBjNZHHw0AZSghAq6SwjY18PyyJyrWpbdtR80e7enZN3eZCEuhNlo"
+  },
+  {
+    "name": "Minecraft Infdev (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/infdev-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDsiVHjlptm-sYf0c8OV85pg2HJcRLT7C8AMzmwf0bkSTf-ndPOwyVaLwP"
+  },
+  {
+    "name": "Minecraft Pre-Classic rd-161348 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/pre-classic-rd-161348-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7mpr3x--jjS_FkMaZvbLzryLHygmiTCOosBp57vJVO1AGW-W1MS3w7ips"
+  },
+  {
+    "name": "Minecraft Pre-Classic rd-160052 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/pre-classic-rd-160052-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtfeSEkqLXaB_wrG79hCTXUDdQKNymlYRPFIFnmcCARrbvtoMGkP_swLau"
+  },
+  {
+    "name": "Minecraft Pre-Classic rd-132328 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/pre-classic-rd-132328-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiY7E6xuQiCi8F4cgEO_SPJUvnaBwDm1F2DAxjWRCthkPF23OWwaYQcLBb"
+  },
+  {
+    "name": "Minecraft Pre-Classic rd-132211 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/pre-classic-rd-132211-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTC_hDHKBwy0_pW6c6rKFCPU0RXrO8sFzjYvvQuMOrhTNV_NtIoiqv3t09x"
+  },
+  {
+    "name": "Minecraft Pre-Classic rd-131655 (WASM)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/pre-classic-rd-131655-wasm/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCkWhXfnxkBTBspDZGnRdiXbHeB5198Dj2O5KwojndOoRKtDlazcUkFeGC"
+  },
+  {
+    "name": "Minecraft 4K",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/4k/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxB0S7L2i_HVqruHwSrwQzS8fSlsAN2E3Kw63jbCnYnR8KK_xMcil0TiQh"
+  },
+  {
+    "name": "Minecraft Aero Client",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Aero%20Client/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMy-OCxvIqy8cSB6cv81jyAXPKQy4zSZjCoJ3IngTt6AJP7FI3COmtny3l"
+  },
+  {
+    "name": "Minecraft Astra Client",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Astra%20Client/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVlq59_BoR7LuDQ0oXGWxXK3b2X9WQ2T0yZlvgA_mpX0NyKQIBhThPaOPs"
+  },
+  {
+    "name": "Minecraft Astra Client 2 (1.8.8)",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Astra%20Client%202-1.8.8/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTM-8FCkEQVHHIG7XN3CTWXyXH_19DEN99Nhuqjj-O_TA"
+  },
+  {
+    "name": "Minecraft Aura Client",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Aura%20Client/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrX6Zu0J-paiRoEreEMuqHTJrZ19KyKVO85_kpx4BPen803n3j_PR8qond"
+  },
+  {
+    "name": "Minecraft Chromium Client",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Chromium%20Client/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPklX0t1MeWMHRfmLb34EcupYxFSQXDE6Gvjf752eiQvYwjoTYUYkPfVNz"
+  },
+  {
+    "name": "Minecraft Dylan Client",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Dylan%20Client/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVo1tvFaFQtHeWvE9qrRaMLTCfHT5yW6EJ_0ylGHlILE2mrDv0XqGcKVku"
+  },
+  {
+    "name": "Minecraft Eaglerforge",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Eaglerforge/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWOXAADBizKvuK1e_1WmzhvbbYwQqznXcA7YtX0RrAgQmIjcddPEpV2R1ixQ"
+  },
+  {
+    "name": "Minecraft Eaglet",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Eaglet/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRN-Gcm3VmGr0XuKk1A1te3OTTiVPJKPeUGghu3byntV5X9WlCZGa0zSYbB"
+  },
+  {
+    "name": "Minecraft EB Client",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/EB%20Client/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoEwhjc_qEOZhcw0EwAB50xcxeJgps5LyZA8s3x_C42Tc4cV-KlnRG5R6D"
+  },
+  {
+    "name": "Minecraft EB Client 1.14.4",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/EB%20Client%201.14.4/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGwU1RPQ7Bqky75VsyVRbxuzsh0I9zGjL2eTIszFhANg"
+  },
+  {
+    "name": "Minecraft EB Client 1.8.8",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/EB%20Client%201.8.8/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGwU1RPQ7Bqky75VsyVRbxuzsh0I9zGjL2eTIszFhANg"
+  },
+  {
+    "name": "Minecraft Eclipse Client",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Eclipse%20Client/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-Jnzz8y8Tp0Cqy8GofmI9alFl6m__tPGgACULrb8ZporhpYtI76FwfeGj"
+  },
+  {
+    "name": "Minecraft EFI 1.12.2",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/efi-1.12.2/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiZzlQuWW3ZKcjIJEeTmUd3t42ZETmXjl-rojqyzbTSQ"
+  },
+  {
+    "name": "Minecraft EFI 1.8.8",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/efi-1.8.8/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHxylh5As_lgRHZKxK2YBKaBc6zPJ237w4cqwqzyby_Q"
+  },
+  {
+    "name": "Minecraft Forge 1.0.0",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Forge%201.0.0/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJqQYxQTVDgr4Iv2N-9QVjGOGJ3QhEo_9aXJK-OHeVQA"
+  },
+  {
+    "name": "Minecraft Forge 1.6.4",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Forge%201.6.4/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQArJQiB8lN8pd-PvZCbheoNp4gkj8dTOU5TxPaAJENqA"
+  },
+  {
+    "name": "Minecraft GX Client",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/GX-Client/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRprT3sxgK8SN_jl3FKVyY2Vtryn_Ov3Fo9hs7pqoUwcxuW6ZY63mBxOebU"
+  },
+  {
+    "name": "Minecraft Huzzium Client",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Huzzium%20Client/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSba4KVNi6uD5SRgyKvzLor0oAOXoVwy2ZOucw31qmiuw"
+  },
+  {
+    "name": "Minecraft Indev",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/indev/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2x6eARdJv8lJmiOQMNw8MQI1PGTjmWzTTc7Cswp1u88MRZZX_9y40KnLK"
+  },
+  {
+    "name": "Minecraft Kozmo Client",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Kozmo%20Client/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8IcZVBw4PM9Sj1HCJvdIGBKntsDwviIHDejZBVT68vzNfaG5aP6ijW6w8"
+  },
+  {
+    "name": "Minecraft Larp Client 1.12.2",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Larp%20Client%201.12.2/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYocfpRNmeRnpHz537SYjaYrDm6hG3iKZWdxlUqwYJpg"
+  },
+  {
+    "name": "Minecraft Larp Client 1.14.4",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Larp%20Client%201.14.4/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDlu_Evkq1wkiuDKxfW5VgKgTrHt-oMO7jQzqGSpLqyw&s=10"
+  },
+  {
+    "name": "Minecraft Modern Client",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Modern%20Client/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfUXbS2pXPR8NTlbLwWUi-PT8do38ocsZHsZzfEx35Pn6vR3aWV7ZI3HQ1"
+  },
+  {
+    "name": "Minecraft Myven Client",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Myven%20Client/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8WIvT_7BUt52MCMFmF6MWsIV8iyQMNenoKOshWF1jSfjT6hb_VXNSWv-U"
+  },
+  {
+    "name": "Minecraft Pixel Client",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Pixel%20Client/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR41IDZuu3Zo9muPzfu5_f9I0gtP2BGXIDcG9nW5bd23JyxtZFOaagsRrFr"
+  },
+  {
+    "name": "Minecraft Precision Client",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Precision%20Client/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCwx6V9HwGCPksb-QA6TPYQ1KbFOzMc1umiN4t8f12cH84akrlXIJnAMn5"
+  },
+  {
+    "name": "Minecraft Reflex Client",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Reflex%20Client/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMN43HheeLT8CnGMrr-S5GT9pi-nKKY1EPn9YzFlFZ1L_xE1wX0lErSePI"
+  },
+  {
+    "name": "Minecraft Resent Client",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Resent%20Client/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpRhazI5fKf-fMngUvUvMQvK81ygsl-lpVkzXrxfd-BA"
+  },
+  {
+    "name": "Minecraft Shadow Network",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Shadow%20Network/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAW5aCOV7UkeQpHwWxVub4MG2H9EIH6yRbA3ZmVg2V-uj-e1kMVtwFJ9Yr"
+  },
+  {
+    "name": "Minecraft Solix Client",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Solix%20Client/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXqTL6dzOel3X_M2GFQIa3KQxGVoaPSqH6OW3vslntF7f8Oih0UUaJiBaH"
+  },
+  {
+    "name": "Minecraft Stratus Client",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Stratus%20Client/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAiSoPv_MNIbWYzwv3lb2lYwamRbTBxoiUogsyXC8rQBBPQ2EFMCvwlv0b"
+  },
+  {
+    "name": "Minecraft The Broken Script 1.8.8",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/The%20Broken%20Script%201.8.8/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg2fOsTPt0cThNg-FPluvub8HvL-uWRLCYj56ipN7g0w"
+  },
+  {
+    "name": "Minecraft Tuff Client",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Tuff%20Client/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuLEGCMOHNkL3sRVDlnW9nE06j7ZeGmBi1kTLqlg1qZmC2zwPdJovZQQlL"
+  },
+  {
+    "name": "Minecraft Tuff Client Beta",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Tuff%20Client%20Beta/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuLEGCMOHNkL3sRVDlnW9nE06j7ZeGmBi1kTLqlg1qZmC2zwPdJovZQQlL"
+  },
+  {
+    "name": "Minecraft Updraft Client",
+    "url": "https://raw.githubusercontent.com/PopAnynomous234/GX-Launcher/main/game/Updraft%20Client/index.html",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5uIwf1pbUYoCnI0_FQP9aeQWZRuRNtINHgTvITVlMLPvt9s7K7M0sJWa4"
+  }
+]

@@ -1,463 +1,590 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>News Feed</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>Minecraft Directory</title>
   <style>
     :root {
-      --bg: #000000;
-      --surface: rgba(10, 16, 28, 0.65);
-      --surface-hover: rgba(15, 25, 45, 0.85);
-      --border: rgba(56, 189, 248, 0.18);
-      --border-hover: rgba(0, 180, 255, 0.65);
-      --blue-primary: #00b4ff;
-      --blue-secondary: #3b82f6;
-      --blue-glow: rgba(0, 180, 255, 0.35);
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #080808;
+      color: #fafafa;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --muted: #aaa;
+      --accent: #fff;
+      --panel: rgba(255, 255, 255, .055);
+      --border: rgba(255, 255, 255, .14);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
 
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      line-height: 1.6;
-      min-height: 100vh;
-      overflow-x: hidden;
       position: relative;
-      padding: 2.5rem 1.25rem;
+      isolation: isolate;
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 10% 2%, rgba(255, 255, 255, .2), transparent 36rem),
+        radial-gradient(ellipse at 88% 28%, rgba(180, 180, 180, .12), transparent 40rem),
+        radial-gradient(ellipse at 48% 95%, rgba(255, 255, 255, .08), transparent 34rem),
+        linear-gradient(155deg, #050505 5%, #171717 48%, #080808 100%);
     }
 
-    .ambient-orb {
+    body::before {
       position: fixed;
-      border-radius: 50%;
-      filter: blur(110px);
       z-index: -1;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 18% 20%, rgba(255, 255, 255, .09), transparent 20rem),
+        radial-gradient(ellipse at 82% 68%, rgba(255, 255, 255, .07), transparent 24rem);
+      content: "";
       pointer-events: none;
-      opacity: 0.45;
-      animation: floatOrb 14s ease-in-out infinite alternate;
     }
 
-    .orb-1 {
-      width: 420px;
-      height: 420px;
-      background: radial-gradient(circle, #00b4ff 0%, transparent 70%);
-      top: -120px;
-      left: -100px;
-    }
+    button, input { font: inherit; }
+    button { color: inherit; }
 
-    .orb-2 {
-      width: 480px;
-      height: 480px;
-      background: radial-gradient(circle, #2563eb 0%, transparent 70%);
-      bottom: -150px;
-      right: -120px;
-      animation-delay: -7s;
-    }
-
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(45px, 35px) scale(1.12); }
-    }
-
-    @keyframes cardEntrance {
-      from { opacity: 0; transform: translateY(18px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; box-shadow: 0 0 10px var(--blue-primary); }
-      50% { opacity: 0.35; box-shadow: 0 0 2px var(--blue-primary); }
-    }
-
-    .container {
-      max-width: 1060px;
+    .page {
+      width: min(1200px, calc(100% - 40px));
       margin: 0 auto;
+      padding: 64px 0 80px;
     }
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(8, 13, 24, 0.7);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.25rem 1.75rem;
-      margin-bottom: 2.5rem;
-      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 32px;
+      padding: clamp(26px, 5vw, 52px);
+      border: 1px solid rgba(255, 255, 255, .23);
+      border-radius: 28px;
+      background:
+        radial-gradient(ellipse at 88% 8%, rgba(255, 255, 255, .16), transparent 52%),
+        linear-gradient(132deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .035) 48%, rgba(255, 255, 255, .075)),
+        rgba(10, 10, 10, .58);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .24),
+        inset 0 -1px 0 rgba(255, 255, 255, .06),
+        0 30px 90px rgba(0, 0, 0, .4);
+      backdrop-filter: blur(28px) saturate(125%);
+      -webkit-backdrop-filter: blur(28px) saturate(125%);
     }
 
-    header h1 {
-      font-size: 1.85rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      background: linear-gradient(135deg, #ffffff 30%, #38bdf8 70%, #2563eb 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(0, 180, 255, 0.12);
-      border: 1px solid rgba(0, 180, 255, 0.35);
-      color: var(--blue-primary);
-      padding: 0.4rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
+    .hero::after {
+      position: absolute;
+      top: -65%;
+      right: -10%;
+      width: min(42vw, 430px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(255, 255, 255, .12);
       border-radius: 50%;
-      background: var(--blue-primary);
-      animation: pulseDot 1.8s infinite;
+      background:
+        radial-gradient(circle at 35% 35%, rgba(255, 255, 255, .16), transparent 62%),
+        linear-gradient(145deg, rgba(255, 255, 255, .06), transparent 60%);
+      box-shadow: 0 0 100px rgba(255, 255, 255, .08);
+      content: "";
+      pointer-events: none;
     }
 
-    .grid {
+    .hero > * { position: relative; z-index: 1; }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #c7c7c7;
+      font-size: .76rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      background: linear-gradient(110deg, #fff 8%, #e9e9e9 48%, #a7a7a7 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      font-size: clamp(2.3rem, 6vw, 4.1rem);
+      letter-spacing: -.055em;
+      line-height: 1;
+    }
+
+    .intro {
+      max-width: 610px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 1.03rem;
+      line-height: 1.65;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .count {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .search {
+      width: min(350px, 100%);
+      padding: 12px 15px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      background: rgba(255, 255, 255, .055);
+      color: #fafafa;
+      backdrop-filter: blur(18px);
+    }
+
+    .search:focus { border-color: rgba(255, 255, 255, .65); }
+    .search::placeholder { color: #858585; }
+
+    .games {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 1.75rem;
+      grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+      gap: 17px;
     }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
       overflow: hidden;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      position: relative;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.32s ease,
-                  box-shadow 0.32s ease,
-                  background 0.32s ease;
-      animation: cardEntrance 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 18px;
-      padding: 1px;
-      background: linear-gradient(135deg, rgba(0, 180, 255, 0.5), transparent 50%, rgba(59, 130, 246, 0.4));
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0;
-      transition: opacity 0.32s ease;
-      pointer-events: none;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, .17), rgba(255, 255, 255, .035) 48%, rgba(255, 255, 255, .09)),
+        rgba(18, 18, 18, .52);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .24),
+        inset 0 0 26px rgba(255, 255, 255, .025),
+        0 18px 48px rgba(0, 0, 0, .38);
+      backdrop-filter: blur(24px) saturate(130%);
+      -webkit-backdrop-filter: blur(24px) saturate(130%);
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
     }
 
     .card:hover {
-      transform: translateY(-6px) scale(1.01);
-      background: var(--surface-hover);
-      border-color: var(--border-hover);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.9), 0 0 28px var(--blue-glow);
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, .42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 18px 42px rgba(0, 0, 0, .42);
     }
 
-    .card:hover::before {
-      opacity: 1;
-    }
-
-    .card-img-wrap {
-      width: 100%;
-      height: 190px;
+    .card-art {
+      display: grid;
+      height: 142px;
+      place-items: center;
       overflow: hidden;
-      background: linear-gradient(135deg, #050a14, #0c192e);
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+      background:
+        radial-gradient(circle at 50% 100%, rgba(255, 255, 255, .2), transparent 65%),
+        linear-gradient(135deg, #303030, #080808);
     }
 
-    .card img {
+    .card-art img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      object-fit: contain;
+      padding: 18px;
+      image-rendering: pixelated;
     }
 
-    .card:hover img {
-      transform: scale(1.06);
-    }
+    .card-content { padding: 14px; }
 
-    .card-body {
-      padding: 1.4rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      flex: 1;
-    }
-
-    .card-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #ffffff;
+    .card h2 {
+      min-height: 2.7em;
+      margin: 0 0 12px;
+      font-size: .98rem;
+      font-weight: 650;
       line-height: 1.35;
-      transition: color 0.25s ease;
     }
 
-    .card:hover .card-title {
-      color: #7dd3fc;
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
-    .card-excerpt {
-      color: var(--muted);
-      font-size: 0.92rem;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      flex: 1;
-    }
-
-    .card-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      border-top: 1px solid rgba(56, 189, 248, 0.14);
-      padding-top: 0.85rem;
-      margin-top: 0.4rem;
-    }
-
-    .views-badge {
-      background: linear-gradient(135deg, rgba(0, 180, 255, 0.16), rgba(37, 99, 235, 0.16));
-      border: 1px solid rgba(0, 180, 255, 0.3);
-      color: #38bdf8;
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.76rem;
-    }
-
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 4.5rem 1.5rem;
-      background: rgba(10, 16, 28, 0.5);
-      backdrop-filter: blur(12px);
-      border: 1px dashed rgba(56, 189, 248, 0.28);
-      border-radius: 18px;
-    }
-
-    dialog {
-      background: rgba(7, 11, 20, 0.92);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      color: var(--text);
-      border: 1px solid rgba(0, 180, 255, 0.35);
-      border-radius: 20px;
-      max-width: 720px;
-      width: 92%;
-      margin: auto;
-      padding: 0;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.95), 0 0 40px rgba(0, 180, 255, 0.2);
-      animation: modalZoom 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes modalZoom {
-      from { opacity: 0; transform: scale(0.94) translateY(10px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    dialog::backdrop {
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(8px);
-    }
-
-    .modal-img {
-      width: 100%;
-      max-height: 340px;
-      object-fit: cover;
-      display: block;
-      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
-    }
-
-    .modal-content {
-      padding: 1.75rem;
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .modal-header h2 {
-      font-size: 1.45rem;
-      background: linear-gradient(135deg, #ffffff, #7dd3fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .close-btn {
-      background: rgba(0, 180, 255, 0.12);
-      border: 1px solid rgba(0, 180, 255, 0.35);
-      color: #38bdf8;
-      padding: 0.45rem 0.9rem;
+    .play-button, .close-button {
+      border: 0;
       border-radius: 10px;
+      background: var(--accent);
+      color: #090909;
       cursor: pointer;
       font-weight: 700;
-      transition: all 0.2s ease;
+      transition: background .15s ease, transform .15s ease;
     }
 
-    .close-btn:hover {
-      background: var(--blue-primary);
-      color: #000000;
-      box-shadow: 0 0 16px var(--blue-glow);
+    .play-button, .tab-button { padding: 10px 8px; }
+
+    .play-button:hover, .close-button:hover { background: #d8d8d8; }
+    .play-button:active, .close-button:active { transform: scale(.98); }
+
+    .tab-button {
+      border: 1px solid rgba(255, 255, 255, .24);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .065);
+      color: #f2f2f2;
+      cursor: pointer;
+      font-weight: 650;
+      backdrop-filter: blur(12px);
+      transition: background .15s ease, transform .15s ease;
     }
 
-    .modal-text {
-      white-space: pre-wrap;
-      color: #e2e8f0;
+    .tab-button:hover { background: rgba(255, 255, 255, .14); }
+    .tab-button:active { transform: scale(.98); }
+
+    .message {
+      grid-column: 1 / -1;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .025)), #101010;
+      backdrop-filter: blur(18px);
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .message[hidden] { display: none; }
+
+    dialog {
+      width: min(1180px, calc(100% - 24px));
+      height: min(820px, calc(100% - 24px));
+      max-width: none;
+      max-height: none;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 16px;
+      background: linear-gradient(145deg, #151515, #070707);
+      color: #fafafa;
+      box-shadow: 0 28px 100px rgba(0, 0, 0, .65);
+    }
+
+    dialog::backdrop { background: rgba(0, 0, 0, .84); backdrop-filter: blur(8px); }
+
+    .player {
+      display: grid;
+      width: 100%;
+      height: 100%;
+      grid-template-rows: auto auto minmax(0, 1fr);
+    }
+
+    .player-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 60px;
+      padding: 10px 14px 10px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, .055);
+      backdrop-filter: blur(18px);
+    }
+
+    .player-title {
+      overflow: hidden;
+      margin: 0;
       font-size: 1rem;
-      line-height: 1.75;
+      font-weight: 650;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .player-actions { display: flex; align-items: center; gap: 12px; }
+
+    .source-link {
+      color: #f1f1f1;
+      font-size: .85rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .source-link:hover { text-decoration: underline; }
+
+    .close-button { padding: 9px 13px; }
+
+    .trust-note {
+      margin: 0;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, .045);
+      color: #d5d5d5;
+      font-size: .8rem;
+      line-height: 1.5;
+    }
+
+    .game-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #050505;
+    }
+
+    .loading {
+      position: absolute;
+      inset: 60px 0 0;
+      display: grid;
+      place-content: center;
+      gap: 12px;
+      padding: 24px;
+      background: linear-gradient(145deg, rgba(14, 14, 14, .98), rgba(0, 0, 0, .98));
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .loading[hidden] { display: none; }
+    .loading strong { color: #fafafa; }
+
+    @media (max-width: 600px) {
+      .page { width: min(100% - 28px, 1200px); padding-top: 42px; }
+      .hero { border-radius: 22px; }
+      .toolbar { align-items: stretch; flex-direction: column-reverse; gap: 12px; }
+      .search { width: 100%; }
+      .games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+      .card-art { height: 112px; }
+      .card-content { padding: 11px; }
+      .card h2 { font-size: .88rem; }
+      .player-bar { padding-left: 12px; }
+      .source-link { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <div class="ambient-orb orb-1"></div>
-  <div class="ambient-orb orb-2"></div>
-
-  <div class="container">
-    <header>
-      <h1>Latest News</h1>
-      <div class="live-pill">
-        <span class="live-dot"></span>
-        <span>Live Feed</span>
-      </div>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">The Minecraft archive</p>
+      <h1>Minecraft Directory</h1>
+      <p class="intro">Browse classic releases, snapshots, and community clients. Choose a game to load it right here.</p>
     </header>
-    <main id="feed" class="grid"></main>
-  </div>
 
-  <dialog id="articleModal">
-    <img id="modalImg" class="modal-img" alt="" />
-    <div class="modal-content">
-      <div class="modal-header">
-        <div>
-          <h2 id="modalTitle"></h2>
-          <small id="modalMeta" style="color: var(--muted);"></small>
-        </div>
-        <button class="close-btn" id="closeModal">Close</button>
+    <section aria-label="Game library">
+      <div class="toolbar">
+        <span class="count" id="game-count" aria-live="polite">Loading games…</span>
+        <input class="search" id="game-search" type="search" placeholder="Search versions and clients" aria-label="Search games" autocomplete="off">
       </div>
-      <div id="modalBody" class="modal-text"></div>
+      <div class="games" id="games" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <dialog id="player-dialog" aria-labelledby="player-title">
+    <div class="player">
+      <header class="player-bar">
+        <h2 class="player-title" id="player-title"></h2>
+        <div class="player-actions">
+          <button class="close-button" id="close-player" type="button">Close</button>
+        </div>
+      </header>
+      <iframe class="game-frame" id="game-frame" title="Minecraft game" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-downloads allow-modals" allowfullscreen></iframe>
+    </div>
+    <div class="loading" id="loading" role="status">
+      <strong id="loading-title">Loading game…</strong>
+      <span id="loading-message">Fetching and preparing the game files.</span>
     </div>
   </dialog>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getDatabase, ref, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+  <script>
+    const catalogUrl = new URL("./games.json", window.location.href);
+    const gamesElement = document.querySelector("#games");
+    const countElement = document.querySelector("#game-count");
+    const searchElement = document.querySelector("#game-search");
+    const dialog = document.querySelector("#player-dialog");
+    const frame = document.querySelector("#game-frame");
+    const loading = document.querySelector("#loading");
+    const loadingTitle = document.querySelector("#loading-title");
+    const loadingMessage = document.querySelector("#loading-message");
+    const playerTitle = document.querySelector("#player-title");
+    const sourceLink = document.querySelector("#source-link");
+    let games = [];
+    let activeController;
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyAPQaybPqjpChVAvpM_dV_94KH76saewfE",
-      authDomain: "car-sim-18fe7.firebaseapp.com",
-      databaseURL: "https://car-sim-18fe7-default-rtdb.firebaseio.com",
-      projectId: "car-sim-18fe7",
-      storageBucket: "car-sim-18fe7.firebasestorage.app",
-      messagingSenderId: "426614603486",
-      appId: "1:426614603486:web:41eb9e5bdc8a133626cc4f",
-      measurementId: "G-XTV49V5QT5"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
-    const articlesRef = ref(db, "articles");
-
-    const feedEl = document.getElementById("feed");
-    const modal = document.getElementById("articleModal");
-    const modalImg = document.getElementById("modalImg");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalMeta = document.getElementById("modalMeta");
-    const modalBody = document.getElementById("modalBody");
-    const closeModal = document.getElementById("closeModal");
-
-    closeModal.addEventListener("click", () => modal.close());
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.close();
-    });
-
-    function incrementViews(id) {
-      const key = `viewed_${id}`;
-      if (sessionStorage.getItem(key)) return;
-      sessionStorage.setItem(key, "1");
-      const viewsRef = ref(db, `articles/${id}/views`);
-      runTransaction(viewsRef, (current) => (current || 0) + 1);
+    function showMessage(text, isError = false) {
+      gamesElement.replaceChildren();
+      const message = document.createElement("p");
+      message.className = "message";
+      message.textContent = text;
+      if (isError) message.setAttribute("role", "alert");
+      gamesElement.append(message);
     }
 
-    function openArticle(id, item) {
-      incrementViews(id);
-      if (item.imageUrl) {
-        modalImg.src = item.imageUrl;
-        modalImg.style.display = "block";
-      } else {
-        modalImg.style.display = "none";
+    function isValidGame(game) {
+      if (!game || typeof game.name !== "string" || typeof game.image !== "string" || typeof game.url !== "string") return false;
+      try {
+        const url = new URL(game.url);
+        return url.protocol === "https:"
+          && url.hostname === "raw.githubusercontent.com"
+          && url.pathname.startsWith("/PopAnynomous234/GX-Launcher/main/game/")
+          && url.pathname.endsWith("/index.html");
+      } catch {
+        return false;
       }
-      modalTitle.textContent = item.heading || "Untitled";
-      const dateStr = item.createdAt ? new Date(item.createdAt).toLocaleDateString() : "";
-      modalMeta.textContent = `${dateStr} • ${(item.views || 0) + 1} views`;
-      modalBody.textContent = item.body || "";
-      modal.showModal();
     }
 
-    onValue(articlesRef, (snapshot) => {
-      const data = snapshot.val();
-      feedEl.innerHTML = "";
-      if (!data) {
-        feedEl.innerHTML = `<div class="empty" style="grid-column: 1 / -1;">No news articles published yet.</div>`;
+    function renderGames(query = "") {
+      const normalizedQuery = query.trim().toLocaleLowerCase();
+      const matches = games.filter((game) => game.name.toLocaleLowerCase().includes(normalizedQuery));
+      countElement.textContent = `${matches.length} ${matches.length === 1 ? "game" : "games"}`;
+      gamesElement.replaceChildren();
+
+      if (matches.length === 0) {
+        showMessage("No games match your search. Try another version or client name.");
         return;
       }
 
-      const now = Date.now();
-      const active = Object.entries(data)
-        .filter(([, item]) => !item.expiresAt || now <= item.expiresAt)
-        .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
-
-      if (active.length === 0) {
-        feedEl.innerHTML = `<div class="empty" style="grid-column: 1 / -1;">No active news articles right now.</div>`;
-        return;
-      }
-
-      active.forEach(([id, item], index) => {
+      const cards = matches.map((game) => {
         const card = document.createElement("article");
         card.className = "card";
-        card.style.animationDelay = `${index * 0.06}s`;
-        const imgHtml = item.imageUrl
-          ? `<div class="card-img-wrap"><img src="${item.imageUrl}" alt="" loading="lazy" /></div>`
-          : "";
-        const dateStr = item.createdAt ? new Date(item.createdAt).toLocaleDateString() : "";
-        card.innerHTML = `
-          ${imgHtml}
-          <div class="card-body">
-            <h2 class="card-title"></h2>
-            <p class="card-excerpt"></p>
-            <div class="card-meta">
-              <span>${dateStr}</span>
-              <span class="views-badge">${item.views || 0} views</span>
-            </div>
-          </div>
-        `;
-        card.querySelector(".card-title").textContent = item.heading || "Untitled";
-        card.querySelector(".card-excerpt").textContent = item.body || "";
-        card.addEventListener("click", () => openArticle(id, item));
-        feedEl.appendChild(card);
+
+        const art = document.createElement("div");
+        art.className = "card-art";
+        const image = document.createElement("img");
+        image.src = game.image;
+        image.alt = `${game.name} artwork`;
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.addEventListener("error", () => image.remove(), { once: true });
+        art.append(image);
+
+        const content = document.createElement("div");
+        content.className = "card-content";
+        const title = document.createElement("h2");
+        title.textContent = game.name;
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+        const iframeButton = document.createElement("button");
+        iframeButton.className = "play-button";
+        iframeButton.type = "button";
+        iframeButton.textContent = "Play here";
+        iframeButton.addEventListener("click", () => openGameInFrame(game));
+        const tabButton = document.createElement("button");
+        tabButton.className = "tab-button";
+        tabButton.type = "button";
+        tabButton.textContent = "Open in tab";
+        tabButton.addEventListener("click", () => openGameInTab(game));
+        actions.append(iframeButton, tabButton);
+        content.append(title, actions);
+        card.append(art, content);
+        return card;
       });
-    });
+      gamesElement.append(...cards);
+    }
+
+    async function loadCatalog() {
+      try {
+        const response = await fetch(catalogUrl);
+        if (!response.ok) throw new Error(`Catalog request failed (${response.status}).`);
+        const catalog = await response.json();
+        if (!Array.isArray(catalog)) throw new Error("The game catalog must be a JSON array.");
+        games = catalog.filter(isValidGame);
+        if (games.length !== catalog.length) {
+          console.error(`Ignored ${catalog.length - games.length} invalid game catalog entries.`);
+        }
+        if (games.length === 0) throw new Error("The catalog contains no valid game entries.");
+        renderGames(searchElement.value);
+      } catch (error) {
+        console.error("Could not load games.json:", error);
+        countElement.textContent = "Catalog unavailable";
+        showMessage("The game list could not be loaded. Serve this folder over HTTP(S) and check that games.json is available.", true);
+      }
+    }
+
+    async function prepareGameDocument(game, signal) {
+      const response = await fetch(game.url, { signal });
+      if (!response.ok) throw new Error(`Game request failed (${response.status}).`);
+      const length = Number(response.headers.get("content-length"));
+      if (Number.isFinite(length) && length > 100 * 1024 * 1024) {
+        throw new Error("This game file is larger than the 100 MB limit.");
+      }
+
+      const source = await response.text();
+      if (!source.trim()) throw new Error("The game page was empty.");
+
+      const documentFromSource = new DOMParser().parseFromString(source, "text/html");
+      const base = documentFromSource.createElement("base");
+      base.href = new URL(".", game.url).href;
+      documentFromSource.head.prepend(base);
+      return `<!doctype html>${documentFromSource.documentElement.outerHTML}`;
+    }
+
+    function showPlayerError(game, error) {
+      if (activeController) activeController.abort();
+      activeController = undefined;
+      frame.srcdoc = "";
+      playerTitle.textContent = game.name;
+      sourceLink.href = game.url;
+      loading.hidden = false;
+      loadingTitle.textContent = "Game could not be loaded";
+      loadingMessage.textContent = error instanceof Error ? error.message : "An unexpected error occurred while loading this game.";
+      if (!dialog.open) dialog.showModal();
+    }
+
+    async function openGameInFrame(game) {
+      if (activeController) activeController.abort();
+      activeController = new AbortController();
+      const controller = activeController;
+
+      playerTitle.textContent = game.name;
+      sourceLink.href = game.url;
+      frame.srcdoc = "";
+      frame.title = game.name;
+      loading.hidden = false;
+      loadingTitle.textContent = "Loading game…";
+      loadingMessage.textContent = "Fetching and preparing the game files.";
+      if (!dialog.open) dialog.showModal();
+
+      try {
+        frame.srcdoc = await prepareGameDocument(game, controller.signal);
+        loading.hidden = true;
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        console.error(`Could not load ${game.name}:`, error);
+        showPlayerError(game, error);
+      }
+    }
+
+    async function openGameInTab(game) {
+      const gameWindow = window.open("about:blank", "_blank");
+      if (!gameWindow) {
+        showPlayerError(game, new Error("The new tab was blocked. Allow pop-ups for this site and try again."));
+        return;
+      }
+
+      gameWindow.opener = null;
+      gameWindow.document.title = `Loading ${game.name}`;
+      gameWindow.document.body.textContent = "Loading game…";
+      const controller = new AbortController();
+
+      try {
+        const html = await prepareGameDocument(game, controller.signal);
+        const gameUrl = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+        gameWindow.location.replace(gameUrl);
+      } catch (error) {
+        gameWindow.close();
+        console.error(`Could not open ${game.name} in a new tab:`, error);
+        showPlayerError(game, error);
+      }
+    }
+
+    function closePlayer() {
+      if (activeController) activeController.abort();
+      activeController = undefined;
+      frame.srcdoc = "";
+      dialog.close();
+    }
+
+    searchElement.addEventListener("input", () => renderGames(searchElement.value));
+    document.querySelector("#close-player").addEventListener("click", closePlayer);
+    dialog.addEventListener("close", closePlayer);
+    loadCatalog();
   </script>
 </body>
 </html>
